@@ -79,41 +79,62 @@ window.RESIDENCY_DATA = {
     let capacity = "2 Guests";
     let bed = "Queen Bed";
     let tariff = "Tariff Coming Soon";
-    let features = ["A/C & Non A/C", "TV Facility", "Attached Bathroom", "24/7 Hot Water"];
+    let features = ["A/C & Non A/C", "TV Facility", "Attached Bathroom", "Heat Water"];
 
     if (roomNumber === 101) {
       category = "Standard Room";
-      capacity = "Single Person (1 Guest)";
+      capacity = "Adult 2 Members";
       bed = "Single Bed";
       tariff = "₹1,300 / Night";
       features = [
         "A/C & Non A/C",
         "Attached Bathroom",
         "TV Facility",
-        "24/7 Hot Water",
-        "Ground Floor"
+        "Heat Water"
+      ];
+    } else if (roomNumber === 102) {
+      category = "Family Suite";
+      capacity = "Adult 4 Members";
+      bed = "Double Bed";
+      tariff = "Tariff Coming Soon";
+      features = [
+        "A/C & Non A/C",
+        "Attached Bathroom",
+        "TV Facility",
+        "Heat Water"
       ];
     } else if (index >= 6 && index < 12) {
       category = "Deluxe Room";
       capacity = "2–3 Guests";
       bed = "King Bed";
-      features = ["A/C & Non A/C", "TV Facility", "Attached Bathroom", "24/7 Hot Water"];
+      features = ["A/C & Non A/C", "TV Facility", "Attached Bathroom", "Heat Water"];
     } else if (index >= 12) {
       category = "Family Suite";
       capacity = "4 Guests";
       bed = "King + Extra Bed";
-      features = ["A/C & Non A/C", "TV Facility", "Attached Bathroom", "24/7 Hot Water", "Priority Parking"];
+      features = ["A/C & Non A/C", "TV Facility", "Attached Bathroom", "Heat Water", "Priority Parking"];
     }
 
     return {
       number: String(roomNumber),
-      name: `Room ${roomNumber}`,
+      name:
+        roomNumber === 101
+          ? "Single Bed Room (Adult 2 Members)"
+          : roomNumber === 102
+          ? "Double Bed Room (Adult 4 Members)"
+          : `Room ${roomNumber}`,
       category,
       floor,
       capacity,
       bed,
       tariff,
-      status: roomNumber === 101 ? "Available" : "Ready for Details",
+      image:
+        roomNumber === 101
+          ? "single-bed-room.jpg"
+          : roomNumber === 102
+          ? "double-bed-room-four-members.jpg"
+          : "",
+      status: roomNumber === 101 || roomNumber === 102 ? "Available" : "Ready for Details",
       features
     };
   }),

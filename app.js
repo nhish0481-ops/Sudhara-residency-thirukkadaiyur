@@ -113,7 +113,10 @@
 
   function renderRooms(filterCategory) {
     if (!elements.roomsGrid) return;
-    const visibleRooms = data.rooms.filter((room) => room.name !== "Room 102");
+    const visibleRooms = data.rooms.filter((room) => {
+      const roomNumber = Number(room.number);
+      return roomNumber < 103 || roomNumber > 116;
+    });
     const filtered =
       filterCategory === "All"
         ? visibleRooms
@@ -128,14 +131,19 @@
             : isSold
             ? "status-sold"
             : "";
+        const bookingValue =
+          room.number === "101" || room.number === "102"
+            ? room.name
+            : `${room.name} (${room.capacity})`;
 
         return `
         <article class="room-card ${isSold ? "room-card-sold" : ""}">
+          ${room.image ? `<img class="room-card-image" src="${escapeHtml(room.image)}" alt="${escapeHtml(room.name)}" />` : ""}
           <div class="room-top">
             <span class="room-num">${escapeHtml(room.name)}</span>
             <span class="room-cat">${escapeHtml(room.category)}</span>
           </div>
-          <p class="room-meta">${escapeHtml(room.floor)} • ${escapeHtml(room.capacity)} • ${escapeHtml(room.bed)}</p>
+          <p class="room-meta">${escapeHtml(room.capacity)} • ${escapeHtml(room.bed)}</p>
           <ul class="room-features">
             ${room.features.map((feature) => `<li>${escapeHtml(feature)}</li>`).join("")}
           </ul>
@@ -144,7 +152,7 @@
             <span class="room-status-pill ${statusClass}">${escapeHtml(room.status)}</span>
           </div>
           <div class="room-actions">
-            <button type="button" class="room-btn room-btn-book" data-room="${escapeHtml(`${room.name} (${room.capacity})`)}" ${isSold ? "disabled" : ""}>
+            <button type="button" class="room-btn room-btn-book" data-room="${escapeHtml(bookingValue)}" ${isSold ? "disabled" : ""}>
               ${isSold ? "Sold Out" : "Book Now"}
             </button>
           </div>
@@ -192,13 +200,37 @@
   });
 
   if (elements.inquiryForm) {
+    const checkInInput = document.getElementById("inq-checkin");
+    const checkOutInput = document.getElementById("inq-checkout");
+
+    if (checkInInput && checkOutInput) {
+      const now = new Date();
+      const today = [
+        now.getFullYear(),
+        String(now.getMonth() + 1).padStart(2, "0"),
+        String(now.getDate()).padStart(2, "0")
+      ].join("-");
+      checkInInput.min = today;
+      checkOutInput.min = today;
+
+      checkInInput.addEventListener("change", () => {
+        if (checkInInput.value) {
+          checkOutInput.min = checkInInput.value;
+          if (checkOutInput.value && checkOutInput.value < checkInInput.value) {
+            checkOutInput.value = "";
+          }
+        }
+      });
+    }
+
     elements.inquiryForm.addEventListener("submit", (event) => {
       event.preventDefault();
       const name = document.getElementById("inq-name").value.trim();
       const phone = document.getElementById("inq-phone").value.trim();
       const roomType = document.getElementById("inq-room-type").value;
       const acType = document.getElementById("inq-ac-type").value;
-      const stay = document.getElementById("inq-session").value.trim() || "To be confirmed";
+      const checkIn = checkInInput?.value || "To be confirmed";
+      const checkOut = checkOutInput?.value || "To be confirmed";
       const needsDriver = document.getElementById("inq-driver").checked;
       const notes = document.getElementById("inq-notes").value.trim() || "None";
 
@@ -206,10 +238,11 @@
         `*${data.brand.name} — Room Booking Inquiry*`,
         `Room: ${roomType}`,
         `Type: ${acType}`,
-        `Stay / Session: ${stay}`,
+        `Check-in Date: ${checkIn}`,
+        `Check-out Date: ${checkOut}`,
         `Guest Name: ${name}`,
         `Phone: ${phone}`,
-        `Driver Cottage & Parking: ${needsDriver ? "Yes" : "No"}`,
+        `Drivers Room (₹200): ${needsDriver ? "Yes" : "No"}`,
         `Notes: ${notes}`
       ];
 

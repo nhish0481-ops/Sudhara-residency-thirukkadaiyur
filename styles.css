@@ -939,6 +939,13 @@ main,
   gap: 0.65rem;
 }
 
+.room-card-image {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: calc(var(--radius) - 4px);
+}
+
 .room-top {
   display: flex;
   justify-content: space-between;
@@ -1222,6 +1229,24 @@ main,
 .inquiry-fields {
   display: grid;
   gap: 0.85rem;
+}
+
+.date-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.date-fields label {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.date-fields input[type="date"] {
+  min-height: 42px;
+  color-scheme: dark;
 }
 
 .checkbox-row {
@@ -1517,6 +1542,10 @@ main,
 }
 
 @media (max-width: 600px) {
+  .date-fields {
+    grid-template-columns: 1fr;
+  }
+
   .hero-actions {
     align-items: flex-start;
     flex-direction: column;
