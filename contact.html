@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact &amp; Booking | Sudhara Residency</title>
+    <link rel="icon" type="image/svg+xml" href="logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-inner">
+        <a href="index.html" class="brand-mark">
+          <img src="logo.svg" alt="Sudhara Residency Logo" class="brand-logo" />
+          <div>
+            <strong id="nav-brand-name">Sudhara Residency</strong>
+            <small id="nav-brand-sub">சுதாரா ரெசிடென்சி • A/C &amp; Non A/C</small>
+          </div>
+        </a>
+        <nav class="nav-links" aria-label="Primary Navigation">
+          <a href="index.html">Home</a>
+          <a href="index.html#facilities">Facilities</a>
+          <a href="index.html#rooms">Rooms</a>
+          <a href="index.html#gallery">Gallery</a>
+          <a href="#booking" class="nav-cta">Booking</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container">
+          <span class="eyebrow">Contact &amp; Reservations</span>
+          <h1 id="hero-title">Contact Sudhara Residency</h1>
+          <p class="hero-tagline">
+            Near Bus Stand &amp; Temple • A/C &amp; Non A/C Rooms
+          </p>
+          <p class="hero-subtitle">
+            Reach us directly by phone or WhatsApp for instant room availability, group stays, and
+            driver cottage arrangements.
+          </p>
+        </div>
+      </section>
+
+      <section class="section section-tinted">
+        <div class="container">
+          <div class="highlights-grid">
+            <article class="highlight-card">
+              <span class="badge">Primary Call</span>
+              <h3>+91 94862 82072</h3>
+              <p>Direct booking desk for Ground Floor (101–108) &amp; 1st Floor (109–116) rooms.</p>
+              <p style="margin-top: 0.75rem;">
+                <a href="tel:+919486282072" class="btn btn-primary">Call 94862 82072</a>
+              </p>
+            </article>
+
+            <article class="highlight-card">
+              <span class="badge">Alternate Call</span>
+              <h3>+91 97878 15022</h3>
+              <p>Secondary reception line for inquiries, parking assistance, and group bookings.</p>
+              <p style="margin-top: 0.75rem;">
+                <a href="tel:+919787815022" class="btn btn-secondary">Call 97878 15022</a>
+              </p>
+            </article>
+
+            <article class="highlight-card">
+              <span class="badge">Location</span>
+              <h3>Near Bus Stand &amp; Temple</h3>
+              <p id="contact-address">
+                Sudhara Residency, Thirukkadaiyur
+              </p>
+            </article>
+
+            <article class="highlight-card">
+              <span class="badge">Timings &amp; Security</span>
+              <h3>Check-in-time: 3.00pm to 4.00pm &nbsp;|&nbsp; Check-out-time: 3.00pm to 4.00pm</h3>
+              <p>
+                Full residency under 24/7 CCTV surveillance, on-site parking, and separate driver
+                cottage with mattresses &amp; attached bathroom.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="section section-dark">
+        <div class="container contact-grid">
+          <div>
+            <span class="eyebrow">WhatsApp &amp; Direct Desk</span>
+            <h2>Send Your Room Inquiry</h2>
+            <p>
+              Fill in your stay details and send them straight to our WhatsApp booking desk for a
+              quick confirmation.
+            </p>
+            <div class="contact-details">
+              <div>
+                <small>Call for Bookings</small>
+                <strong>
+                  <a class="contact-link" id="contact-phone" href="tel:+919486282072">+91 94862 82072</a>
+                  &nbsp;/&nbsp;
+                  <a class="contact-link" id="contact-phone-2" href="tel:+919787815022">+91 97878 15022</a>
+                </strong>
+              </div>
+              <div>
+                <small>Email</small>
+                <strong id="contact-email">bookings@sudhararesidency.com</strong>
+              </div>
+            </div>
+          </div>
+
+          <div id="booking">
+            <form id="inquiry-form" class="inquiry-card">
+              <h3>Book / WhatsApp Room Inquiry</h3>
+              <div class="inquiry-fields">
+                <input type="text" id="inq-name" placeholder="Your Name" maxlength="100" required />
+                <input type="tel" id="inq-phone" placeholder="Phone / WhatsApp Number" maxlength="40" required />
+                <select id="inq-room-type">
+                  <option value="Room 101 (Single Person (1 Guest))">Room 101 — Single Bed (₹1,300)</option>
+                  <option value="Standard Room">Standard Room</option>
+                  <option value="Deluxe Room">Deluxe Room</option>
+                  <option value="Family Suite">Family Suite</option>
+                  <option value="Group Booking (Multiple Rooms)">Group Booking (Multiple Rooms)</option>
+                </select>
+                <select id="inq-ac-type">
+                  <option value="A/C Room">A/C Room</option>
+                  <option value="Non A/C Room">Non A/C Room</option>
+                </select>
+                <input type="text" id="inq-session" maxlength="160" placeholder="Check-in Date &amp; Stay Duration (e.g. Dec 20, 1 Night)" />
+                <label class="checkbox-row">
+                  <input type="checkbox" id="inq-driver" />
+                  <span>Need Driver Cottage &amp; Parking</span>
+                </label>
+                <textarea
+                  id="inq-notes"
+                  rows="3"
+                  maxlength="1000"
+                  placeholder="Additional requests (e.g. TV, hot water, early check-in)..."
+                ></textarea>
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-whatsapp">Submit</button>
+                  <a href="tel:+919486282072" class="btn btn-secondary">Call Now</a>
+                </div>
+              </div>
+              <p id="inquiry-status" class="inquiry-status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+        <div class="container contact-map">
+          <h3>Find Sudhara Residency</h3>
+          <iframe
+            title="Map to Sudhara Residency in Thirukkadaiyur"
+            src="https://maps.google.com/maps?q=Sudhara+Residency,+Thirukkadaiyur&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen
+          ></iframe>
+          <a
+            class="contact-map-link"
+            href="https://www.google.com/maps/dir//sudhara+residency+thirukadaiyur/data=!4m6!4m5!1m1!4e2!1m2!1m1!1s0x3a55199b5195f1fb:0x26239c07abe15d31?sa=X&amp;ved=1t:155782&amp;ictx=111"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Click to open map in Google Maps</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span id="footer-brand">© 2026 Sudhara Residency</span>
+        <span>Parking &amp; CCTV • Near Bus Stand &amp; Temple • Driver Cottage • <a href="admin.html" class="footer-link">Admin Panel</a></span>
+      </div>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

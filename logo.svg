@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Sudhara Residency Logo">
+  <defs>
+    <linearGradient id="badgeBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#e8eef5" />
+    </linearGradient>
+    <linearGradient id="leafGrad" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#229954" />
+      <stop offset="100%" stop-color="#0b5345" />
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="112" height="112" rx="24" fill="url(#badgeBg)" stroke="#d0d7e2" stroke-width="3" />
+  <!-- Green Leaf -->
+  <path
+    d="M37 18 C22 36 21 59 35 80 C43 66 49 51 47 36 C45 27 41 22 37 18 Z"
+    fill="url(#leafGrad)"
+  />
+  <path d="M36 25 C34 45 35 63 35 84" stroke="#a9dfbf" stroke-width="2.2" fill="none" stroke-linecap="round" />
+  <!-- Navy Crest Loop + S -->
+  <path
+    d="M44 86 C42 64 56 50 75 50 C92 50 100 62 100 74 C100 88 84 96 63 96 C54 96 47 93 44 86 Z"
+    fill="none"
+    stroke="#0a1f5c"
+    stroke-width="5.5"
+    stroke-linejoin="round"
+  />
+  <text
+    x="71"
+    y="86"
+    text-anchor="middle"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-size="40"
+    font-weight="700"
+    fill="#0a1f5c"
+  >S</text>
+</svg>

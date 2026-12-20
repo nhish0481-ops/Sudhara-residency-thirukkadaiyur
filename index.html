@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Welcome to Sudhara Residency | A/C &amp; Non A/C Rooms, Parking &amp; Driver Cottage</title>
+    <link rel="icon" type="image/svg+xml" href="logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-inner">
+        <a href="#top" class="brand-mark">
+          <img src="logo.svg" alt="Sudhara Residency Logo" class="brand-logo" />
+          <div>
+            <strong id="nav-brand-name">Sudhara Residency</strong>
+            <small id="nav-brand-sub">சுதாரா ரெசிடென்சி • A/C &amp; Non A/C</small>
+          </div>
+        </a>
+        <nav class="nav-links" aria-label="Primary Navigation">
+          <a href="#top">Home</a>
+          <a href="#facilities">Facilities</a>
+          <a href="#rooms">Rooms</a>
+          <a href="gallery.html">Gallery</a>
+          <a href="#booking" class="nav-cta">Booking</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <span class="eyebrow">
+              <span>சுதாரா ரெசிடென்சி •</span>
+              <span class="hero-eyebrow-room-type">A/C &amp; Non A/C Rooms</span>
+            </span>
+            <h1 id="hero-title">
+              <span>Welcome to</span>
+              <span id="hero-brand-name">Sudhara Residency</span>
+            </h1>
+            <p class="hero-tagline" id="hero-tagline">
+              A/C &amp; Non A/C Rooms — Near Bus Stand &amp; Temple
+            </p>
+            <h2 class="hero-welcome-heading">Stay happy &amp; Stay comfortable</h2>
+            <p class="hero-subtitle" id="hero-subtitle">
+              Spacious rooms with neat, clean maintenance give you a relaxed stay. Enjoy safe
+              parking and dedicated driver room for added convenience. Everything is kept tidy, so
+              you can just relax.
+            </p>
+            <div class="hero-actions">
+              <a href="#rooms" class="btn btn-primary hero-explore-btn">
+                <span>Explore Rooms</span>
+                <span class="hero-explore-arrow" aria-hidden="true">→</span>
+              </a>
+              <a
+                href="https://www.google.com/maps/dir//sudhara+residency+thirukadaiyur/data=!4m6!4m5!1m1!4e2!1m2!1m1!1s0x3a55199b5195f1fb:0x26239c07abe15d31?sa=X&amp;ved=1t:155782&amp;ictx=111"
+                class="btn btn-secondary"
+                target="_blank"
+                rel="noopener noreferrer"
+              >Location</a>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <section class="stay-times" aria-label="Check-in and check-out times">
+        <div class="container stay-times-content">
+          <h2 class="stay-times-title">Checking Time:</h2>
+          <div class="stay-times-inner">
+            <p><strong>Check-in-time:</strong> <span id="meta-checkin">3.00pm to 4.00pm</span></p>
+            <p><strong>Check-out-time:</strong> <span id="meta-checkout">3.00pm to 4.00pm</span></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="welcome-photo" aria-label="Welcome to Sudhara Residency">
+        <div class="welcome-photo-frame">
+          <img src="sudhara-welcome.jpg" alt="Sudhara Residency lobby and reception" />
+          <p>Sudhara Residency warmly welcome to <strong>Thirukkadaiyur</strong></p>
+        </div>
+      </section>
+
+      <section id="facilities" class="section">
+        <div class="container">
+          <div class="section-heading">
+            <h2><span class="residency-title">Residency </span><span class="facilities-title-accent">Facilities</span></h2>
+            <p>
+              Warmly welcome to Thirukkadaiyur — Sudhara Residency and Abirami Temple
+            </p>
+          </div>
+
+          <div class="highlights-grid" id="highlights-grid"></div>
+        </div>
+      </section>
+
+      <section id="rooms" class="section section-tinted">
+        <div class="container">
+          <div class="section-heading row-heading">
+            <h2 class="room-section-title">Rooms <span>Variants</span></h2>
+            <div class="filter-bar" role="tablist" aria-label="Filter rooms by category">
+              <button class="filter-btn active" data-filter="All">All</button>
+              <button class="filter-btn" data-filter="Standard Room">Standard</button>
+              <button class="filter-btn" data-filter="Deluxe Room">Deluxe</button>
+              <button class="filter-btn" data-filter="Family Suite">Family</button>
+            </div>
+          </div>
+
+          <div class="rooms-grid" id="rooms-grid"></div>
+        </div>
+      </section>
+
+      <section id="gallery" class="section gallery-section">
+        <div class="container">
+          <div class="section-heading">
+            <span class="eyebrow">Photo Gallery</span>
+            <h2>Explore Sudhara Residency</h2>
+            <p>Rooms, parking, and temple surroundings for a comfortable stay.</p>
+          </div>
+          <div class="gallery-grid">
+            <article class="gallery-card gallery-card-featured">
+              <img src="signboard.svg" alt="Sudhara Residency signboard" />
+              <div class="gallery-caption">
+                <span>Exterior</span>
+                <h2>Sudhara Residency</h2>
+              </div>
+              <a class="gallery-preview-link" href="gallery.html" aria-label="Explore the full gallery from Sudhara Residency"></a>
+            </article>
+            <article class="gallery-card">
+              <img src="sudhara-welcome.jpg" alt="Sudhara Residency lobby and reception" />
+              <div class="gallery-caption">
+                <span>Interior</span>
+                <h2>Lobby &amp; Reception</h2>
+              </div>
+              <a class="gallery-preview-link" href="gallery.html" aria-label="Explore the full gallery from Lobby and Reception"></a>
+            </article>
+            <article class="gallery-card">
+              <img src="sudhara-exterior.jpg" alt="Exterior of Sudhara Residency" />
+              <div class="gallery-caption">
+                <span>Property</span>
+                <h2>Residency Exterior</h2>
+              </div>
+              <a class="gallery-preview-link" href="gallery.html" aria-label="Explore the full gallery from the Residency Exterior"></a>
+            </article>
+            <article class="gallery-card">
+              <img src="temple-approach.jpg" alt="Pathway toward Abirami Temple" />
+              <div class="gallery-caption">
+                <span>Surroundings</span>
+                <h2>Temple Approach</h2>
+              </div>
+              <a class="gallery-preview-link" href="gallery.html" aria-label="Explore the full gallery from the Temple Approach"></a>
+            </article>
+          </div>
+          <div class="gallery-section-action">
+            <a href="gallery.html" class="btn btn-primary">Explore Full Gallery</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="section section-dark">
+        <div class="container contact-grid">
+          <div>
+            <span class="eyebrow">Location &amp; Bookings</span>
+            <h2>Reserve Your Stay or Enquire</h2>
+            <p id="contact-address">
+              Sudhara Residency, Thirukkadaiyur
+            </p>
+            <div class="contact-details">
+              <div>
+                <small>Call for Bookings</small>
+                <strong>
+                  <a class="contact-link" id="contact-phone" href="tel:+919486282072">+91 94862 82072</a>
+                  &nbsp;/&nbsp;
+                  <a class="contact-link" id="contact-phone-2" href="tel:+919787815022">+91 97878 15022</a>
+                </strong>
+              </div>
+              <div>
+                <small>Email</small>
+                <strong id="contact-email">bookings@sudhararesidency.com</strong>
+              </div>
+            </div>
+          </div>
+
+          <div id="booking">
+            <form id="inquiry-form" class="inquiry-card">
+            <h3>Book / WhatsApp Room Inquiry</h3>
+            <div class="inquiry-fields">
+              <input type="text" id="inq-name" placeholder="Your Name" maxlength="100" required />
+              <input type="tel" id="inq-phone" placeholder="Phone / WhatsApp Number" maxlength="40" required />
+              <select id="inq-room-type">
+                <option value="Room 101 (Single Person (1 Guest))">Room 101 — Single Bed (₹1,300)</option>
+                <option value="Standard Room">Standard Room</option>
+                <option value="Deluxe Room">Deluxe Room</option>
+                <option value="Family Suite">Family Suite</option>
+                <option value="Group Booking (Multiple Rooms)">Group Booking (Multiple Rooms)</option>
+              </select>
+              <select id="inq-ac-type">
+                <option value="A/C Room">A/C Room</option>
+                <option value="Non A/C Room">Non A/C Room</option>
+              </select>
+              <input type="text" id="inq-session" maxlength="160" placeholder="Check-in Date &amp; Stay Duration (e.g. Dec 20, 1 Night)" />
+              <label class="checkbox-row">
+                <input type="checkbox" id="inq-driver" />
+                <span>Need Driver Cottage &amp; Parking</span>
+              </label>
+              <textarea
+                id="inq-notes"
+                rows="3"
+                maxlength="1000"
+                placeholder="Additional requests (e.g. Double person, TV, early check-in)..."
+              ></textarea>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-whatsapp">Submit</button>
+                <a href="tel:+919486282072" class="btn btn-secondary">Call Now</a>
+              </div>
+            </div>
+            <p id="inquiry-status" class="inquiry-status" aria-live="polite"></p>
+          </form>
+          </div>
+        </div>
+        <div class="container contact-map">
+          <h3>Find Sudhara Residency</h3>
+          <iframe
+            title="Map to Sudhara Residency in Thirukkadaiyur"
+            src="https://maps.google.com/maps?q=Sudhara+Residency,+Thirukkadaiyur&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen
+          ></iframe>
+          <a
+            class="contact-map-link"
+            href="https://www.google.com/maps/dir//sudhara+residency+thirukadaiyur/data=!4m6!4m5!1m1!4e2!1m2!1m1!1s0x3a55199b5195f1fb:0x26239c07abe15d31?sa=X&amp;ved=1t:155782&amp;ictx=111"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Click to open map in Google Maps</a>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span id="footer-brand">© 2026 Sudhara Residency</span>
+        <span>Parking &amp; CCTV • Near Bus Stand &amp; Temple • Driver Cottage • <a href="admin.html" class="footer-link">Admin Panel</a></span>
+      </div>
+    </footer>
+
+    <a class="floating-call" href="tel:+919486282072" aria-label="Call Sudhara Residency">
+      <span>Call Now</span>
+    </a>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

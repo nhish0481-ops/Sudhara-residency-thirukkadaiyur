@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 350" role="img" aria-label="Sudhara Residency Signboard - A/C &amp; Non A/C Rooms">
+  <defs>
+    <linearGradient id="boardRed" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#d80000" />
+      <stop offset="100%" stop-color="#b50000" />
+    </linearGradient>
+    <linearGradient id="badgeWhite" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#e8eef5" />
+    </linearGradient>
+    <filter id="textShadow" x="-5%" y="-5%" width="115%" height="120%">
+      <feDropShadow dx="3" dy="4" stdDeviation="1.5" flood-color="#2a0000" flood-opacity="0.85" />
+    </filter>
+  </defs>
+
+  <!-- Signboard Background -->
+  <rect x="2" y="2" width="996" height="346" rx="14" fill="url(#boardRed)" stroke="#7a0000" stroke-width="4" />
+
+  <!-- Top-left Logo Badge -->
+  <g transform="translate(36, 16)">
+    <rect x="0" y="0" width="84" height="84" rx="18" fill="url(#badgeWhite)" stroke="#d0d7e2" stroke-width="2" />
+    <path d="M26 12 C15 25 14 41 24 56 C30 46 34 36 33 25 C31 19 29 15 26 12 Z" fill="#187a42" />
+    <path d="M31 60 C30 45 39 35 53 35 C65 35 70 43 70 52 C70 62 59 67 44 67 C38 67 33 65 31 60 Z" fill="none" stroke="#0a1f5c" stroke-width="4" />
+    <text x="50" y="60" text-anchor="middle" font-family="Georgia, serif" font-size="28" font-weight="700" fill="#0a1f5c">S</text>
+  </g>
+
+  <!-- Tamil Name -->
+  <text
+    x="468"
+    y="78"
+    text-anchor="middle"
+    font-family="'Noto Sans Tamil', 'Latha', sans-serif"
+    font-size="46"
+    font-weight="800"
+    fill="#ffffff"
+    filter="url(#textShadow)"
+  >சுதாரா ரெசிடென்சி</text>
+
+  <!-- Blue A/C Oval Badge -->
+  <ellipse cx="836" cy="58" rx="46" ry="26" fill="#0023b8" stroke="#ffffff" stroke-width="2.5" />
+  <text x="836" y="67" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" font-weight="800" fill="#ffffff">A/C</text>
+
+  <!-- Call Numbers -->
+  <g transform="translate(938, 34)" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" fill="#ffe600">
+    <text x="0" y="0" font-size="16">CALL:</text>
+    <text x="0" y="22" font-size="16">94862 82072</text>
+    <text x="0" y="42" font-size="16">97878 15022</text>
+  </g>
+
+  <!-- Main English Name -->
+  <text
+    x="500"
+    y="206"
+    text-anchor="middle"
+    font-family="'Plus Jakarta Sans', Arial Black, sans-serif"
+    font-size="94"
+    font-weight="900"
+    letter-spacing="2"
+    fill="#ffe600"
+    filter="url(#textShadow)"
+  >SUDHARA RESIDENCY</text>
+
+  <!-- Bottom Subtitle -->
+  <text
+    x="500"
+    y="302"
+    text-anchor="middle"
+    font-family="'Plus Jakarta Sans', Arial Black, sans-serif"
+    font-size="68"
+    font-weight="900"
+    letter-spacing="1.5"
+    fill="#ffffff"
+    filter="url(#textShadow)"
+  >A/C &amp; NON A/C ROOMS</text>
+</svg>

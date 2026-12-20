@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Panel | Sudhara Residency</title>
+    <link rel="icon" type="image/svg+xml" href="logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-inner">
+        <a href="index.html" class="brand-mark">
+          <img src="logo.svg" alt="Sudhara Residency Logo" class="brand-logo" />
+          <div>
+            <strong>Sudhara Residency</strong>
+            <small>Admin Panel • Manage Rooms &amp; Details</small>
+          </div>
+        </a>
+        <nav class="nav-links" aria-label="Primary Navigation">
+          <a href="index.html">Home</a>
+          <a href="index.html#facilities">Facilities</a>
+          <a href="index.html#rooms">Rooms</a>
+          <a href="index.html#gallery">Gallery</a>
+          <a href="index.html#booking" class="nav-cta">Booking</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="section">
+        <div class="container">
+          <div id="admin-lock" class="admin-card admin-lock">
+            <span class="eyebrow">Owner Access</span>
+            <h2>Admin Panel Login</h2>
+            <p>Enter the admin PIN to manage residency details and rooms.</p>
+            <form id="admin-login-form" class="admin-login-form">
+              <input type="password" id="admin-pin" placeholder="Enter admin PIN" inputmode="numeric" required />
+              <button type="submit" class="btn btn-primary">Unlock Admin</button>
+            </form>
+            <p id="admin-login-error" class="inquiry-status"></p>
+          </div>
+
+          <div id="admin-dashboard" hidden>
+            <div class="section-heading row-heading">
+              <div>
+                <span class="eyebrow">Management Dashboard</span>
+                <h2>Sudhara Residency Admin</h2>
+                <p>Changes are saved in this browser and can be exported as <code>data.js</code>.</p>
+              </div>
+              <div class="form-actions">
+                <button type="button" id="download-data-btn" class="btn btn-primary">
+                  Download data.js
+                </button>
+                <button type="button" id="reset-admin-btn" class="btn btn-secondary">
+                  Reset Defaults
+                </button>
+                <button type="button" id="lock-admin-btn" class="btn btn-secondary">
+                  Lock Panel
+                </button>
+              </div>
+            </div>
+
+            <form id="admin-brand-form" class="admin-card">
+              <h3>Residency &amp; Contact Settings</h3>
+              <div class="admin-form-grid">
+                <label>
+                  <span>Residency Name</span>
+                  <input type="text" id="adm-name" required />
+                </label>
+                <label>
+                  <span>Tamil Name</span>
+                  <input type="text" id="adm-tamil" />
+                </label>
+                <label>
+                  <span>Tagline</span>
+                  <input type="text" id="adm-tagline" />
+                </label>
+                <label>
+                  <span>Address / Landmark</span>
+                  <input type="text" id="adm-address" />
+                </label>
+                <label>
+                  <span>Primary Phone</span>
+                  <input type="text" id="adm-phone" />
+                </label>
+                <label>
+                  <span>Secondary Phone</span>
+                  <input type="text" id="adm-phone2" />
+                </label>
+                <label>
+                  <span>WhatsApp Number (with 91)</span>
+                  <input type="text" id="adm-whatsapp" />
+                </label>
+                <label>
+                  <span>Email</span>
+                  <input type="email" id="adm-email" />
+                </label>
+                <label>
+                  <span>Check-in Time</span>
+                  <input type="text" id="adm-checkin" />
+                </label>
+                <label>
+                  <span>Check-out Time</span>
+                  <input type="text" id="adm-checkout" />
+                </label>
+              </div>
+              <div class="form-actions" style="margin-top: 1rem;">
+                <button type="submit" class="btn btn-primary">Save Residency Info</button>
+                <span id="brand-save-status" class="inquiry-status"></span>
+              </div>
+            </form>
+
+            <div class="admin-card" style="margin-top: 1.5rem;">
+              <div class="row-heading" style="margin-bottom: 1rem;">
+                <div>
+                  <h3>Rooms Manager (101–116)</h3>
+                  <p style="font-size: 0.88rem; color: var(--muted);">
+                    Update tariff, bed, capacity, floor, or room availability status.
+                  </p>
+                </div>
+                <button type="button" id="save-all-rooms-btn" class="btn btn-primary">
+                  Save All Rooms
+                </button>
+              </div>
+              <p id="rooms-save-status" class="inquiry-status" style="margin-bottom: 0.75rem;"></p>
+              <div class="admin-table-wrap">
+                <table class="admin-table">
+                  <thead>
+                    <tr>
+                      <th>Room</th>
+                      <th>Floor</th>
+                      <th>Category</th>
+                      <th>Capacity</th>
+                      <th>Bed</th>
+                      <th>Tariff</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-rooms-body"></tbody>
+                </table>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>© 2026 Sudhara Residency — Admin Panel</span>
+        <a href="index.html" class="footer-link">Back to Website</a>
+      </div>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="admin.js"></script>
+  </body>
+</html>
