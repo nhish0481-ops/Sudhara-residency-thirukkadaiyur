@@ -17,6 +17,7 @@
 
   const elements = {
     navBrandName: document.getElementById("nav-brand-name"),
+    headerWhatsapp: document.getElementById("header-whatsapp"),
     heroBrandName: document.getElementById("hero-brand-name"),
     heroTagline: document.getElementById("hero-tagline"),
     heroSubtitle: document.getElementById("hero-subtitle"),
@@ -50,6 +51,9 @@
   function applyBrand(nameOverride) {
     const brandName = nameOverride || data.brand.name;
     if (elements.navBrandName) elements.navBrandName.textContent = brandName;
+    if (elements.headerWhatsapp) {
+      elements.headerWhatsapp.href = `https://wa.me/${data.brand.whatsapp}`;
+    }
     if (elements.heroBrandName && !document.location.pathname.endsWith("contact.html")) {
       const residencyStart = brandName.toLowerCase().lastIndexOf("residency");
       if (residencyStart < 0) {
@@ -202,6 +206,68 @@
   if (elements.inquiryForm) {
     const checkInInput = document.getElementById("inq-checkin");
     const checkOutInput = document.getElementById("inq-checkout");
+    const roomSelections = document.getElementById("room-selections");
+    const addRoomButton = document.getElementById("add-room");
+
+    const roomOptions = `
+      <option value="Double Bed Room" data-price="1300">Double Bed Room (₹1,300)</option>
+      <option value="Double Bed Room (Adult 4 Members)" data-price="0">Double Bed Room — Adult 4 Members (Amount on Request)</option>
+      <option value="Standard Room" data-price="0">Standard Room (Amount on Request)</option>
+      <option value="Deluxe Room" data-price="0">Deluxe Room (Amount on Request)</option>
+      <option value="Family Suite" data-price="0">Family Suite (Amount on Request)</option>
+      <option value="Group Booking (Multiple Rooms)" data-price="0">Group Booking (Multiple Rooms) (Amount on Request)</option>`;
+    const acOptions = `
+      <option value="A/C Room">A/C Room</option>
+      <option value="Non A/C Room">Non A/C Room</option>`;
+    const bookingTotal = document.getElementById("booking-total");
+
+    function updateBookingTotal() {
+      if (!roomSelections || !bookingTotal) return;
+      let roomTotal = 0;
+      let hasUnknownAmount = false;
+
+      roomSelections.querySelectorAll(".inq-room-type").forEach((select) => {
+        const price = Number(select.selectedOptions[0]?.dataset.price || 0);
+        if (price > 0) roomTotal += price;
+        else hasUnknownAmount = true;
+      });
+
+      if (document.getElementById("inq-driver")?.checked) roomTotal += 200;
+      if (document.getElementById("inq-extra-matters")?.checked) roomTotal += 200;
+
+      const formattedTotal = `₹${roomTotal.toLocaleString("en-IN")}`;
+      bookingTotal.textContent = hasUnknownAmount
+        ? `Total Amount: ${formattedTotal} + Amount on Request`
+        : `Total Amount: ${formattedTotal}`;
+    }
+
+    if (roomSelections && addRoomButton) {
+      addRoomButton.addEventListener("click", () => {
+        const roomNumber = roomSelections.querySelectorAll(".room-selection-row").length + 1;
+        const row = document.createElement("div");
+        row.className = "room-selection-row";
+        row.innerHTML = `
+          <select class="inq-room-type" aria-label="Room ${roomNumber} selection">${roomOptions}</select>
+          <select class="inq-ac-type" aria-label="Room ${roomNumber} A/C option">${acOptions}</select>
+          <button type="button" class="remove-room-btn" aria-label="Remove room ${roomNumber}">−</button>`;
+        roomSelections.appendChild(row);
+        updateBookingTotal();
+      });
+
+      roomSelections.addEventListener("click", (event) => {
+        const removeButton = event.target.closest(".remove-room-btn");
+        if (removeButton) {
+          removeButton.closest(".room-selection-row").remove();
+          updateBookingTotal();
+        }
+      });
+
+      roomSelections.addEventListener("change", updateBookingTotal);
+    }
+
+    document.getElementById("inq-driver")?.addEventListener("change", updateBookingTotal);
+    document.getElementById("inq-extra-matters")?.addEventListener("change", updateBookingTotal);
+    updateBookingTotal();
 
     if (checkInInput && checkOutInput) {
       const now = new Date();
@@ -227,22 +293,29 @@
       event.preventDefault();
       const name = document.getElementById("inq-name").value.trim();
       const phone = document.getElementById("inq-phone").value.trim();
-      const roomType = document.getElementById("inq-room-type").value;
-      const acType = document.getElementById("inq-ac-type").value;
+      const selectedRooms = Array.from(document.querySelectorAll(".room-selection-row")).map((row) => ({
+        room: row.querySelector(".inq-room-type").value,
+        type: row.querySelector(".inq-ac-type").value
+      }));
       const checkIn = checkInInput?.value || "To be confirmed";
       const checkOut = checkOutInput?.value || "To be confirmed";
       const needsDriver = document.getElementById("inq-driver").checked;
+      const needsExtraMatters = document.getElementById("inq-extra-matters")?.checked || false;
       const notes = document.getElementById("inq-notes").value.trim() || "None";
+      const bookingTotalText = document.getElementById("booking-total")?.textContent || "To be confirmed";
 
       const lines = [
         `*${data.brand.name} — Room Booking Inquiry*`,
-        `Room: ${roomType}`,
-        `Type: ${acType}`,
+        ...selectedRooms.map((selection, index) =>
+          `Room ${index + 1}: ${selection.room} — ${selection.type}`
+        ),
         `Check-in Date: ${checkIn}`,
         `Check-out Date: ${checkOut}`,
         `Guest Name: ${name}`,
         `Phone: ${phone}`,
         `Drivers Room (₹200): ${needsDriver ? "Yes" : "No"}`,
+        `Extra Matters (₹200): ${needsExtraMatters ? "Yes" : "No"}`,
+        `${bookingTotalText}`,
         `Notes: ${notes}`
       ];
 

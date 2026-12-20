@@ -79,7 +79,7 @@
 
             <article class="highlight-card">
               <span class="badge">Timings &amp; Security</span>
-              <h3>Check-in-time: 3.00pm to 4.00pm &nbsp;|&nbsp; Check-out-time: 3.00pm to 4.00pm</h3>
+              <h3>Check-in-time: 4.00pm &nbsp;|&nbsp; Check-out-time: 3.00pm</h3>
               <p>
                 Full residency under 24/7 CCTV surveillance, on-site parking, and separate driver
                 cottage with mattresses &amp; attached bathroom.
@@ -120,18 +120,23 @@
               <div class="inquiry-fields">
                 <input type="text" id="inq-name" placeholder="Your Name" maxlength="100" required />
                 <input type="tel" id="inq-phone" placeholder="Phone / WhatsApp Number" maxlength="40" required />
-                <select id="inq-room-type">
-                  <option value="Single Bed Room (Adult 2 Members)">Single Bed Room — Adult 2 Members (₹1,300)</option>
-                  <option value="Double Bed Room (Adult 4 Members)">Double Bed Room — Adult 4 Members</option>
-                  <option value="Standard Room">Standard Room</option>
-                  <option value="Deluxe Room">Deluxe Room</option>
-                  <option value="Family Suite">Family Suite</option>
-                  <option value="Group Booking (Multiple Rooms)">Group Booking (Multiple Rooms)</option>
-                </select>
-                <select id="inq-ac-type">
-                  <option value="A/C Room">A/C Room</option>
-                  <option value="Non A/C Room">Non A/C Room</option>
-                </select>
+                <div id="room-selections" class="room-selections">
+                  <div class="room-selection-row">
+                    <select class="inq-room-type" aria-label="Room 1 selection">
+                      <option value="Double Bed Room" data-price="1300">Double Bed Room (₹1,300)</option>
+                      <option value="Double Bed Room (Adult 4 Members)" data-price="0">Double Bed Room — Adult 4 Members (Amount on Request)</option>
+                      <option value="Standard Room" data-price="0">Standard Room (Amount on Request)</option>
+                      <option value="Deluxe Room" data-price="0">Deluxe Room (Amount on Request)</option>
+                      <option value="Family Suite" data-price="0">Family Suite (Amount on Request)</option>
+                      <option value="Group Booking (Multiple Rooms)" data-price="0">Group Booking (Multiple Rooms) (Amount on Request)</option>
+                    </select>
+                    <select class="inq-ac-type" aria-label="Room 1 A/C option">
+                      <option value="A/C Room">A/C Room</option>
+                      <option value="Non A/C Room">Non A/C Room</option>
+                    </select>
+                  </div>
+                </div>
+                <button type="button" id="add-room" class="add-room-btn" aria-label="Add another room">+ Add Another Room</button>
                 <div class="date-fields">
                   <label for="inq-checkin">
                     <span>Check-in Date</span>
@@ -146,12 +151,17 @@
                   <input type="checkbox" id="inq-driver" />
                   <span>Need Drivers Room (₹200)</span>
                 </label>
+                <label class="checkbox-row">
+                  <input type="checkbox" id="inq-extra-matters" />
+                  <span>Extra Matters (₹200)</span>
+                </label>
                 <textarea
                   id="inq-notes"
                   rows="3"
                   maxlength="1000"
-                  placeholder="Additional requests (e.g. TV, hot water, early check-in)..."
+                  placeholder="Additional requests (e.g. Early check-in, Events arrangement, Dining hall)..."
                 ></textarea>
+                <div id="booking-total" class="booking-total" aria-live="polite">Total Amount: ₹1,300</div>
                 <div class="form-actions">
                   <button type="submit" class="btn btn-whatsapp">Submit</button>
                   <a href="tel:+919486282072" class="btn btn-secondary">Call Now</a>

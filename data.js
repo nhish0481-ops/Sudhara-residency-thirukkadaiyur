@@ -13,10 +13,16 @@ window.RESIDENCY_DATA = {
     whatsapp: "919486282072",
     email: "bookings@sudhararesidency.com",
     address: "Sudhara Residency, Thirukkadaiyur",
-    checkIn: "3.00pm to 4.00pm",
-    checkOut: "3.00pm to 4.00pm"
+    checkIn: "4.00pm",
+    checkOut: "3.00pm"
   },
   highlights: [
+    {
+      id: "dining-hall",
+      icon: "dining",
+      title: "Dining Hall Available",
+      accentTitle: "Order Only"
+    },
     {
       id: "bus-stand",
       icon: "location",
@@ -30,10 +36,10 @@ window.RESIDENCY_DATA = {
       accentTitle: "Car Parking Area"
     },
     {
-      id: "dining-hall",
-      icon: "dining",
-      title: "Dining Hall",
-      accentTitle: "Available"
+      id: "driver-room",
+      icon: "bed",
+      title: "Drivers",
+      accentTitle: "Rooms"
     },
     {
       id: "wifi",
@@ -42,16 +48,10 @@ window.RESIDENCY_DATA = {
       accentTitle: "Wi-Fi"
     },
     {
-      id: "driver-room",
-      icon: "bed",
-      title: "Drivers",
-      accentTitle: "Rooms"
-    },
-    {
-      id: "services",
-      icon: "handshake",
-      title: "Friendly",
-      accentTitle: "Services"
+      id: "cctv",
+      icon: "cctv",
+      title: "24 x 7 Security",
+      accentTitle: "CCTV Surveillance"
     },
     {
       id: "clean-rooms",
@@ -60,10 +60,10 @@ window.RESIDENCY_DATA = {
       accentTitle: "Rooms"
     },
     {
-      id: "cctv",
-      icon: "cctv",
-      title: "24 x 7 Security",
-      accentTitle: "CCTV Surveillance"
+      id: "services",
+      icon: "handshake",
+      title: "Friendly",
+      accentTitle: "Services"
     },
     {
       id: "events",
@@ -79,49 +79,51 @@ window.RESIDENCY_DATA = {
     let capacity = "2 Guests";
     let bed = "Queen Bed";
     let tariff = "Tariff Coming Soon";
-    let features = ["A/C & Non A/C", "TV Facility", "Attached Bathroom", "Heat Water"];
+    let features = ["A/C & Non A/C", "TV Facility", "Attached Bathroom", "Heat Water", "Free Wi-Fi"];
 
     if (roomNumber === 101) {
       category = "Standard Room";
-      capacity = "Adult 2 Members";
-      bed = "Single Bed";
+      capacity = "2 Adult + 1 Child";
+      bed = "King Size Bed";
       tariff = "₹1,300 / Night";
       features = [
         "A/C & Non A/C",
         "Attached Bathroom",
         "TV Facility",
-        "Heat Water"
+        "Heat Water",
+        "Free Wi-Fi"
       ];
     } else if (roomNumber === 102) {
       category = "Family Suite";
-      capacity = "Adult 4 Members";
-      bed = "Double Bed";
+      capacity = "4 Adult + 1 Child";
+      bed = "Two King Size Beds";
       tariff = "Tariff Coming Soon";
       features = [
         "A/C & Non A/C",
         "Attached Bathroom",
         "TV Facility",
-        "Heat Water"
+        "Heat Water",
+        "Free Wi-Fi"
       ];
     } else if (index >= 6 && index < 12) {
       category = "Deluxe Room";
       capacity = "2–3 Guests";
       bed = "King Bed";
-      features = ["A/C & Non A/C", "TV Facility", "Attached Bathroom", "Heat Water"];
+      features = ["A/C & Non A/C", "TV Facility", "Attached Bathroom", "Heat Water", "Free Wi-Fi"];
     } else if (index >= 12) {
       category = "Family Suite";
       capacity = "4 Guests";
       bed = "King + Extra Bed";
-      features = ["A/C & Non A/C", "TV Facility", "Attached Bathroom", "Heat Water", "Priority Parking"];
+      features = ["A/C & Non A/C", "TV Facility", "Attached Bathroom", "Heat Water", "Priority Parking", "Free Wi-Fi"];
     }
 
     return {
       number: String(roomNumber),
       name:
         roomNumber === 101
-          ? "Single Bed Room (Adult 2 Members)"
+          ? "Double Room"
           : roomNumber === 102
-          ? "Double Bed Room (Adult 4 Members)"
+          ? "Deluxe Room"
           : `Room ${roomNumber}`,
       category,
       floor,

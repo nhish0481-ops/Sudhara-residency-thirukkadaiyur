@@ -120,7 +120,36 @@ main,
 
 .brand-mark small {
   color: var(--muted);
-  font-size: 0.78rem;
+  font-size: 0.92rem;
+  line-height: 1.25;
+}
+
+.header-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  text-decoration: none;
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 700;
+  border: 1px solid #25d366;
+  border-radius: 999px;
+  padding: 0.45rem 0.7rem;
+  background: rgba(37, 211, 102, 0.12);
+  white-space: nowrap;
+}
+
+.header-whatsapp > span {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #25d366;
+  color: #0b4f2a;
+  font-size: 0.95rem;
+  font-family: Arial, sans-serif;
+  text-transform: uppercase;
 }
 
 .nav-links {
@@ -173,7 +202,7 @@ main,
   display: inline-block;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  font-size: 0.75rem;
+  font-size: 0.9rem;
   font-weight: 700;
   color: var(--accent);
   background: var(--surface-tint);
@@ -189,6 +218,7 @@ main,
 
 .hero-copy > .eyebrow {
   color: var(--accent);
+  white-space: nowrap;
 }
 
 .hero-eyebrow-room-type {
@@ -212,6 +242,11 @@ main,
 
 .hero h1 > span {
   display: block;
+}
+
+.hero h1 > span:first-child {
+  color: var(--accent-light);
+  text-shadow: 0 0 18px rgba(212, 175, 55, 0.28);
 }
 
 .hero-brand-highlight {
@@ -1231,6 +1266,58 @@ main,
   gap: 0.85rem;
 }
 
+.room-selections {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.booking-total {
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  background: rgba(212, 175, 55, 0.08);
+}
+
+.room-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.room-selection-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.55fr) auto;
+  gap: 0.65rem;
+  align-items: center;
+}
+
+.add-room-btn,
+.remove-room-btn {
+  border: 1px solid var(--accent);
+  background: transparent;
+  color: var(--accent-light);
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 700;
+}
+
+.add-room-btn {
+  width: fit-content;
+  padding: 0.55rem 0.85rem;
+}
+
+.remove-room-btn {
+  width: 42px;
+  height: 42px;
+  font-size: 1.25rem;
+}
+
 .date-fields {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1258,6 +1345,16 @@ main,
 
 .checkbox-row input {
   width: auto;
+}
+
+@media (max-width: 520px) {
+  .room-selection-row {
+    grid-template-columns: 1fr auto;
+  }
+
+  .room-selection-row .inq-room-type {
+    grid-column: 1 / -1;
+  }
 }
 
 .inquiry-status {
@@ -1542,6 +1639,43 @@ main,
 }
 
 @media (max-width: 600px) {
+  .nav-inner {
+    position: relative;
+  }
+
+  .header-whatsapp {
+    position: absolute;
+    top: 0.65rem;
+    right: 0;
+    width: 112px;
+    height: 38px;
+    justify-content: center;
+    gap: 0.3rem;
+    padding: 0 0.45rem;
+  }
+
+  .header-whatsapp small {
+    display: inline;
+    font-size: 0.68rem;
+  }
+
+  .brand-mark small {
+    font-size: 0.78rem;
+  }
+
+  .eyebrow {
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: clip;
+  }
+
+  .hero-copy > .eyebrow {
+    width: fit-content;
+    max-width: 100%;
+  }
+
   .date-fields {
     grid-template-columns: 1fr;
   }
@@ -1572,6 +1706,7 @@ main,
 
   .brand-mark {
     width: 100%;
+    padding-right: 118px;
   }
 
   .brand-logo {
