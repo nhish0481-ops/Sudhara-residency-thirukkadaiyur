@@ -1001,6 +1001,11 @@ main,
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
+.dining-hall-card {
+  max-width: 720px;
+  margin-top: 1.15rem;
+}
+
 .rooms-back-home {
   position: fixed;
   top: 165px;
@@ -1843,16 +1848,20 @@ main,
   }
 
   .eyebrow {
-    font-size: 0.68rem;
-    letter-spacing: 0.08em;
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
     max-width: 100%;
     overflow: hidden;
     text-overflow: clip;
   }
 
   .hero-copy > .eyebrow {
-    width: fit-content;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
     max-width: 100%;
+    padding: 0.35rem 0.55rem;
   }
 
   .date-fields {

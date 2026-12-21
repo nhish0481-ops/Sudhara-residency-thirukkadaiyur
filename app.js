@@ -18,6 +18,7 @@
   const elements = {
     navBrandName: document.getElementById("nav-brand-name"),
     headerWhatsapp: document.getElementById("header-whatsapp"),
+    diningHallWhatsapp: document.getElementById("dining-hall-whatsapp"),
     heroBrandName: document.getElementById("hero-brand-name"),
     heroTagline: document.getElementById("hero-tagline"),
     heroSubtitle: document.getElementById("hero-subtitle"),
@@ -52,7 +53,16 @@
     const brandName = nameOverride || data.brand.name;
     if (elements.navBrandName) elements.navBrandName.textContent = brandName;
     if (elements.headerWhatsapp) {
-      elements.headerWhatsapp.href = `https://wa.me/${data.brand.whatsapp}`;
+      const message =
+        `Hello, I am enquiring with ${brandName}, Thirukkadaiyur, about room bookings, ` +
+        "event arrangements, and the dining hall. Please share availability and details.";
+      elements.headerWhatsapp.href = `https://wa.me/${data.brand.whatsapp}?text=${encodeURIComponent(message)}`;
+    }
+    if (elements.diningHallWhatsapp) {
+      const message =
+        `Hello ${brandName}, I would like to enquire about booking the Dining Hall for up to 30 members. ` +
+        "Please share availability and food-order details.";
+      elements.diningHallWhatsapp.href = `https://wa.me/${data.brand.whatsapp}?text=${encodeURIComponent(message)}`;
     }
     if (elements.heroBrandName && !document.location.pathname.endsWith("contact.html")) {
       const residencyStart = brandName.toLowerCase().lastIndexOf("residency");
