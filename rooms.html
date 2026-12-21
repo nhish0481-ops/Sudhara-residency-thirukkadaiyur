@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Room Variants | Sudhara Residency</title>
+    <meta name="description" content="Explore all room options at Sudhara Residency in Thirukkadaiyur." />
+    <link rel="icon" type="image/svg+xml" href="logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-inner">
+        <a href="index.html" class="brand-mark">
+          <img src="logo.svg" alt="Sudhara Residency Logo" class="brand-logo" />
+          <div>
+            <strong>Sudhara Residency</strong>
+            <small>சுதாரா ரெசிடென்சி • A/C &amp; Non A/C</small>
+          </div>
+        </a>
+        <nav class="nav-links" aria-label="Primary Navigation">
+          <a href="index.html">Home</a>
+          <a href="index.html#facilities">Facilities</a>
+          <a href="#rooms">Rooms</a>
+          <a href="gallery.html">Gallery</a>
+          <a href="index.html#booking" class="nav-cta">Booking</a>
+        </nav>
+      </div>
+    </header>
+
+    <a class="rooms-back-home" href="index.html">← Back to Home</a>
+
+    <main>
+      <section id="rooms" class="section section-tinted all-rooms-section">
+        <div class="container">
+          <div class="section-heading row-heading">
+            <div>
+              <span class="eyebrow">Explore all options</span>
+              <h1 class="room-section-title">Rooms <span>Variants</span></h1>
+              <p>Choose a room to view its details or make a booking inquiry.</p>
+            </div>
+            <div class="filter-bar" role="tablist" aria-label="Filter rooms by category">
+              <button class="filter-btn active" data-filter="All">All</button>
+              <button class="filter-btn" data-filter="Standard Room">Standard</button>
+              <button class="filter-btn" data-filter="Deluxe Room">Deluxe</button>
+              <button class="filter-btn" data-filter="Family Suite">Family</button>
+            </div>
+          </div>
+          <div class="rooms-grid" id="rooms-grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>© 2026 Sudhara Residency</span>
+        <span>Parking &amp; CCTV • Near Bus Stand &amp; Temple • Driver Cottage</span>
+      </div>
+    </footer>
+
+    <a class="floating-call" href="tel:+919486282072" aria-label="Call Sudhara Residency">
+      <span>Call Now</span>
+    </a>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

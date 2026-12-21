@@ -42,7 +42,7 @@
       const saved = JSON.parse(raw);
       if (saved.brand) Object.assign(clone.brand, saved.brand);
       if (Array.isArray(saved.rooms) && saved.rooms.length === clone.rooms.length) {
-        clone.rooms = saved.rooms;
+        clone.rooms = clone.rooms.map((room, index) => ({ ...room, ...saved.rooms[index] }));
       }
     } catch (error) {
       console.error("Saved admin settings could not be read.", error);
@@ -77,16 +77,12 @@
 
   function renderRoomsTable() {
     roomsBody.innerHTML = workingData.rooms
-      .map(
-        (room, index) => `
+      .map((room, index) => {
+        const roomNumber = Number(room.number);
+        if (roomNumber >= 106 && roomNumber <= 116) return "";
+        return `
         <tr data-index="${index}">
           <td><strong>${escapeHtml(room.name)}</strong></td>
-          <td>
-            <select class="adm-floor">
-              <option value="Ground Floor" ${room.floor === "Ground Floor" ? "selected" : ""}>Ground Floor</option>
-              <option value="1st Floor" ${room.floor === "1st Floor" ? "selected" : ""}>1st Floor</option>
-            </select>
-          </td>
           <td>
             <select class="adm-category">
               <option value="Standard Room" ${room.category === "Standard Room" ? "selected" : ""}>Standard Room</option>
@@ -107,8 +103,8 @@
             </select>
           </td>
         </tr>
-      `
-      )
+      `;
+      })
       .join("");
   }
 
@@ -154,7 +150,6 @@
       const idx = Number(row.dataset.index);
       const room = workingData.rooms[idx];
       if (!room) return;
-      room.floor = row.querySelector(".adm-floor").value;
       room.category = row.querySelector(".adm-category").value;
       room.capacity = row.querySelector(".adm-capacity").value.trim();
       room.bed = row.querySelector(".adm-bed").value.trim();

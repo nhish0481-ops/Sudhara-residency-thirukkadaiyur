@@ -30,7 +30,7 @@
         <nav class="nav-links" aria-label="Primary Navigation">
           <a href="#top">Home</a>
           <a href="#facilities">Facilities</a>
-          <a href="#rooms">Rooms</a>
+          <a href="rooms.html">Rooms</a>
           <a href="gallery.html">Gallery</a>
           <a href="#booking" class="nav-cta">Booking</a>
         </nav>
@@ -59,7 +59,7 @@
               you can just relax.
             </p>
             <div class="hero-actions">
-              <a href="#rooms" class="btn btn-primary hero-explore-btn">
+              <a href="room-details.html?room=101" class="btn btn-primary hero-explore-btn">
                 <span>Explore Rooms</span>
                 <span class="hero-explore-arrow" aria-hidden="true">→</span>
               </a>
@@ -77,10 +77,9 @@
 
       <section class="stay-times" aria-label="Check-in and check-out times">
         <div class="container stay-times-content">
-          <h2 class="stay-times-title">Checking Time:</h2>
           <div class="stay-times-inner">
-            <p><strong>Check-in-time:</strong> <span id="meta-checkin">4.00pm</span></p>
-            <p><strong>Check-out-time:</strong> <span id="meta-checkout">3.00pm</span></p>
+            <p><strong>Check-in time:</strong> <span id="meta-checkin">4pm</span></p>
+            <p><strong>Check-out time:</strong> <span id="meta-checkout">3pm</span></p>
           </div>
         </div>
       </section>
@@ -109,15 +108,10 @@
         <div class="container">
           <div class="section-heading row-heading">
             <h2 class="room-section-title">Rooms <span>Variants</span></h2>
-            <div class="filter-bar" role="tablist" aria-label="Filter rooms by category">
-              <button class="filter-btn active" data-filter="All">All</button>
-              <button class="filter-btn" data-filter="Standard Room">Standard</button>
-              <button class="filter-btn" data-filter="Deluxe Room">Deluxe</button>
-              <button class="filter-btn" data-filter="Family Suite">Family</button>
-            </div>
+            <a href="rooms.html" class="btn btn-primary">View All Rooms</a>
           </div>
 
-          <div class="rooms-grid" id="rooms-grid"></div>
+          <div class="rooms-grid" id="rooms-grid" data-featured-only="true"></div>
         </div>
       </section>
 
@@ -200,13 +194,13 @@
               <input type="tel" id="inq-phone" placeholder="Phone / WhatsApp Number" maxlength="40" required />
               <div id="room-selections" class="room-selections">
                 <div class="room-selection-row">
-                  <select class="inq-room-type" aria-label="Room 1 selection">
-                    <option value="Double Bed Room" data-price="1300">Double Bed Room (₹1,300)</option>
-                    <option value="Double Bed Room (Adult 4 Members)" data-price="0">Double Bed Room — Adult 4 Members (Amount on Request)</option>
-                    <option value="Standard Room" data-price="0">Standard Room (Amount on Request)</option>
-                    <option value="Deluxe Room" data-price="0">Deluxe Room (Amount on Request)</option>
-                    <option value="Family Suite" data-price="0">Family Suite (Amount on Request)</option>
-                    <option value="Group Booking (Multiple Rooms)" data-price="0">Group Booking (Multiple Rooms) (Amount on Request)</option>
+                  <select class="inq-room-type" aria-label="Room 1 selection" required>
+                    <option value="" disabled selected>Select Room Variant</option>
+                    <option value="Deluxe Double Room" data-price="1300">Deluxe Double Room (₹1,300)</option>
+                    <option value="Deluxe Triple Room" data-price="0">Deluxe Triple Room (Amount on Request)</option>
+                    <option value="Super Deluxe Room" data-price="0">Super Deluxe Room (Amount on Request)</option>
+                    <option value="Family Room" data-price="0">Family Room (Amount on Request)</option>
+                    <option value="Super Family Room" data-price="0">Super Family Room (Amount on Request)</option>
                   </select>
                   <select class="inq-ac-type" aria-label="Room 1 A/C option">
                     <option value="A/C Room">A/C Room</option>
@@ -231,7 +225,7 @@
               </label>
               <label class="checkbox-row">
                 <input type="checkbox" id="inq-extra-matters" />
-                <span>Extra Matters (₹200)</span>
+                <span>Extra Single Bed (₹200)</span>
               </label>
               <textarea
                 id="inq-notes"

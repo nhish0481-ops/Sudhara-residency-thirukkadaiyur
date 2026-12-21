@@ -13,8 +13,8 @@ window.RESIDENCY_DATA = {
     whatsapp: "919486282072",
     email: "bookings@sudhararesidency.com",
     address: "Sudhara Residency, Thirukkadaiyur",
-    checkIn: "4.00pm",
-    checkOut: "3.00pm"
+    checkIn: "4pm",
+    checkOut: "3pm"
   },
   highlights: [
     {
@@ -79,9 +79,11 @@ window.RESIDENCY_DATA = {
     let capacity = "2 Guests";
     let bed = "Queen Bed";
     let tariff = "Tariff Coming Soon";
+    let availableRooms = 0;
     let features = ["A/C & Non A/C", "TV Facility", "Attached Bathroom", "Heat Water", "Free Wi-Fi"];
 
     if (roomNumber === 101) {
+      availableRooms = 5;
       category = "Standard Room";
       capacity = "2 Adult + 1 Child";
       bed = "King Size Bed";
@@ -94,6 +96,7 @@ window.RESIDENCY_DATA = {
         "Free Wi-Fi"
       ];
     } else if (roomNumber === 102) {
+      availableRooms = 3;
       category = "Family Suite";
       capacity = "4 Adult + 1 Child";
       bed = "Two King Size Beds";
@@ -105,6 +108,21 @@ window.RESIDENCY_DATA = {
         "Heat Water",
         "Free Wi-Fi"
       ];
+    } else if (roomNumber === 103) {
+      availableRooms = 5;
+      category = "Deluxe Room";
+      capacity = "3 Adult + 1 Child";
+      bed = "1 King Size Bed + 1 Single Bed";
+    } else if (roomNumber === 104) {
+      availableRooms = 1;
+      category = "Family Suite";
+      capacity = "6 Adults";
+      bed = "2 King Size Beds";
+    } else if (roomNumber === 105) {
+      availableRooms = 1;
+      category = "Family Suite";
+      capacity = "10 Adults";
+      bed = "3 Double Beds + 1 King Size Bed + 1 Single Bed";
     } else if (index >= 6 && index < 12) {
       category = "Deluxe Room";
       capacity = "2–3 Guests";
@@ -121,22 +139,29 @@ window.RESIDENCY_DATA = {
       number: String(roomNumber),
       name:
         roomNumber === 101
-          ? "Double Room"
+          ? "Deluxe Double Room"
           : roomNumber === 102
-          ? "Deluxe Room"
+          ? "Super Deluxe Room"
+          : roomNumber === 103
+          ? "Deluxe Triple Room"
+          : roomNumber === 104
+          ? "Family Room"
+          : roomNumber === 105
+          ? "Super Family Room"
           : `Room ${roomNumber}`,
       category,
       floor,
       capacity,
       bed,
       tariff,
+      availableRooms,
       image:
         roomNumber === 101
           ? "single-bed-room.jpg"
           : roomNumber === 102
           ? "double-bed-room-four-members.jpg"
           : "",
-      status: roomNumber === 101 || roomNumber === 102 ? "Available" : "Ready for Details",
+      status: availableRooms > 0 ? "Available" : "Ready for Details",
       features
     };
   }),

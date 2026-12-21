@@ -26,7 +26,7 @@
         <nav class="nav-links" aria-label="Primary Navigation">
           <a href="index.html">Home</a>
           <a href="index.html#facilities">Facilities</a>
-          <a href="index.html#rooms">Rooms</a>
+          <a href="rooms.html">Rooms</a>
           <a href="index.html#gallery">Gallery</a>
           <a href="#booking" class="nav-cta">Booking</a>
         </nav>
@@ -79,7 +79,7 @@
 
             <article class="highlight-card">
               <span class="badge">Timings &amp; Security</span>
-              <h3>Check-in-time: 4.00pm &nbsp;|&nbsp; Check-out-time: 3.00pm</h3>
+              <h3>Check-in time: 4pm &nbsp;|&nbsp; Check-out time: 3pm</h3>
               <p>
                 Full residency under 24/7 CCTV surveillance, on-site parking, and separate driver
                 cottage with mattresses &amp; attached bathroom.
@@ -122,13 +122,13 @@
                 <input type="tel" id="inq-phone" placeholder="Phone / WhatsApp Number" maxlength="40" required />
                 <div id="room-selections" class="room-selections">
                   <div class="room-selection-row">
-                    <select class="inq-room-type" aria-label="Room 1 selection">
-                      <option value="Double Bed Room" data-price="1300">Double Bed Room (₹1,300)</option>
-                      <option value="Double Bed Room (Adult 4 Members)" data-price="0">Double Bed Room — Adult 4 Members (Amount on Request)</option>
-                      <option value="Standard Room" data-price="0">Standard Room (Amount on Request)</option>
-                      <option value="Deluxe Room" data-price="0">Deluxe Room (Amount on Request)</option>
-                      <option value="Family Suite" data-price="0">Family Suite (Amount on Request)</option>
-                      <option value="Group Booking (Multiple Rooms)" data-price="0">Group Booking (Multiple Rooms) (Amount on Request)</option>
+                    <select class="inq-room-type" aria-label="Room 1 selection" required>
+                      <option value="" disabled selected>Select Room Variant</option>
+                      <option value="Deluxe Double Room" data-price="1300">Deluxe Double Room (₹1,300)</option>
+                      <option value="Deluxe Triple Room" data-price="0">Deluxe Triple Room (Amount on Request)</option>
+                      <option value="Super Deluxe Room" data-price="0">Super Deluxe Room (Amount on Request)</option>
+                      <option value="Family Room" data-price="0">Family Room (Amount on Request)</option>
+                      <option value="Super Family Room" data-price="0">Super Family Room (Amount on Request)</option>
                     </select>
                     <select class="inq-ac-type" aria-label="Room 1 A/C option">
                       <option value="A/C Room">A/C Room</option>
@@ -153,7 +153,7 @@
                 </label>
                 <label class="checkbox-row">
                   <input type="checkbox" id="inq-extra-matters" />
-                  <span>Extra Matters (₹200)</span>
+                  <span>Extra Single Bed (₹200)</span>
                 </label>
                 <textarea
                   id="inq-notes"

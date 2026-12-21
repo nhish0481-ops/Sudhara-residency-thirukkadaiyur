@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Room Details | Sudhara Residency</title>
+    <meta name="description" content="View room details and booking information for Sudhara Residency." />
+    <link rel="icon" type="image/svg+xml" href="logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-inner">
+        <a href="index.html" class="brand-mark">
+          <img src="logo.svg" alt="Sudhara Residency Logo" class="brand-logo" />
+          <div>
+            <strong>Sudhara Residency</strong>
+            <small>சுதாரா ரெசிடென்சி • A/C &amp; Non A/C</small>
+          </div>
+        </a>
+        <nav class="nav-links" aria-label="Primary Navigation">
+          <a href="index.html">Home</a>
+          <a href="index.html#facilities">Facilities</a>
+          <a href="rooms.html">Rooms</a>
+          <a href="gallery.html">Gallery</a>
+          <a href="index.html#booking" class="nav-cta">Booking</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="section">
+        <div class="container">
+          <article class="room-detail-card" id="room-detail-card" aria-live="polite">
+            <img class="room-detail-image" id="room-detail-image" alt="" />
+            <div class="room-detail-copy">
+              <span class="eyebrow" id="room-detail-category"></span>
+              <h1 id="room-detail-title">Loading room details...</h1>
+              <p id="room-detail-description"></p>
+              <ul class="room-detail-specs" id="room-detail-specs"></ul>
+              <p class="room-detail-price" id="room-detail-price"></p>
+              <p id="room-detail-status" class="room-status-pill"></p>
+              <div class="room-detail-actions">
+                <a href="index.html#booking" class="btn btn-primary">Book / Enquire</a>
+                <a href="rooms.html" class="btn btn-secondary">Explore All Rooms</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>© 2026 Sudhara Residency</p>
+      </div>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="room-details.js"></script>
+  </body>
+</html>

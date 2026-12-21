@@ -217,12 +217,18 @@ main,
 }
 
 .hero-copy > .eyebrow {
-  color: var(--accent);
+  color: #1a1208;
   white-space: nowrap;
+  background: linear-gradient(110deg, #d4af37 0%, #f4d03f 55%, #d4af37 100%);
+  border: 1px solid #f4d03f;
+  box-shadow:
+    0 8px 18px rgba(212, 175, 55, 0.28),
+    0 0 14px rgba(244, 208, 63, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.48);
 }
 
 .hero-eyebrow-room-type {
-  color: #ffffff;
+  color: #1a1208;
 }
 
 .section-dark .eyebrow {
@@ -444,6 +450,7 @@ main,
   color: var(--accent);
 }
 
+.section-heading h1,
 .section-heading h2 {
   font-family: "Cormorant Garamond", serif;
   font-size: clamp(2rem, 3.5vw, 2.7rem);
@@ -493,11 +500,37 @@ main,
   align-items: center;
   justify-content: center;
   text-align: center;
-  background: rgba(46, 31, 15, 0.96);
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(145deg, rgba(212, 175, 55, 0.18), rgba(46, 31, 15, 0.98) 38%, rgba(26, 18, 8, 0.98));
   border: 2px solid var(--accent);
   border-radius: 22px;
   padding: 1.1rem 1.25rem;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22), inset 0 0 18px rgba(212, 175, 55, 0.06);
+  box-shadow:
+    0 10px 24px rgba(0, 0, 0, 0.28),
+    0 0 0 1px rgba(244, 208, 63, 0.12),
+    inset 0 1px 0 rgba(244, 208, 63, 0.38),
+    inset 0 -12px 28px rgba(212, 175, 55, 0.08);
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.highlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(135deg, rgba(244, 208, 63, 0.12), transparent 32%);
+}
+
+.highlight-card:hover,
+.highlight-card:focus-within {
+  transform: translateY(-4px);
+  border-color: var(--accent-light);
+  box-shadow:
+    0 16px 32px rgba(0, 0, 0, 0.34),
+    0 0 18px rgba(212, 175, 55, 0.22),
+    inset 0 1px 0 rgba(244, 208, 63, 0.55);
 }
 
 .highlight-card:last-child {
@@ -964,7 +997,36 @@ main,
   gap: 1.15rem;
 }
 
+.all-rooms-section .rooms-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.rooms-back-home {
+  position: fixed;
+  top: 165px;
+  right: 14px;
+  z-index: 21;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid var(--accent-light);
+  border-radius: 999px;
+  background: linear-gradient(110deg, var(--accent-deep), var(--accent) 52%, var(--accent-light));
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  color: var(--accent-ink);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.rooms-back-home:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
+}
+
 .room-card {
+  position: relative;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -972,6 +1034,84 @@ main,
   display: flex;
   flex-direction: column;
   gap: 0.65rem;
+}
+
+.room-card-details-link {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: var(--radius);
+}
+
+.room-card-details-link:focus-visible {
+  outline: 3px solid var(--accent-light);
+  outline-offset: 3px;
+}
+
+.room-detail-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 2rem;
+  align-items: center;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.room-detail-card-no-image {
+  grid-template-columns: 1fr;
+  max-width: 760px;
+}
+
+.room-detail-image {
+  display: block;
+  width: 100%;
+  min-height: 260px;
+  max-height: 440px;
+  object-fit: cover;
+  border-radius: calc(var(--radius) - 4px);
+}
+
+.room-detail-copy h1 {
+  margin-bottom: 0.5rem;
+  color: var(--accent);
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.1;
+}
+
+.room-detail-copy > p {
+  color: var(--muted);
+}
+
+.room-detail-specs {
+  display: grid;
+  gap: 0.5rem;
+  margin: 1rem 0 1.25rem;
+  list-style: none;
+}
+
+.room-detail-specs li {
+  padding: 0.5rem 0.7rem;
+  border: 1px solid rgba(212, 175, 55, 0.55);
+  border-radius: 8px;
+  background: rgba(26, 18, 8, 0.55);
+}
+
+.room-detail-price {
+  margin-bottom: 1rem;
+  color: var(--accent-light);
+  font-weight: 700;
+}
+
+.room-detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
 }
 
 .room-card-image {
@@ -1032,7 +1172,10 @@ main,
 }
 
 .room-actions {
-  display: block;
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: 0.5rem;
   margin-top: 0.25rem;
 }
 
@@ -1056,6 +1199,16 @@ main,
   color: var(--accent-ink);
 }
 
+.room-btn-details {
+  border-color: var(--border);
+  background: rgba(26, 18, 8, 0.65);
+  color: var(--accent-light);
+}
+
+.room-btn-details:hover {
+  background: rgba(212, 175, 55, 0.16);
+}
+
 .room-btn-book:hover {
   background: linear-gradient(110deg, var(--accent), var(--accent-light));
 }
@@ -1071,7 +1224,7 @@ main,
 }
 
 .room-status-pill.status-available {
-  color: #157347;
+  color: #75e0a4;
 }
 
 .room-status-pill.status-sold {
@@ -1445,6 +1598,8 @@ main,
 
 .stay-times-inner p {
   text-align: center;
+  font-size: 1.25rem;
+  line-height: 1.35;
 }
 
 .stay-times-title {
@@ -1636,9 +1791,33 @@ main,
   .rooms-grid {
     grid-template-columns: repeat(2, 1fr);
   }
+
+  .all-rooms-section .rooms-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .room-detail-card {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .room-detail-image {
+    min-height: 200px;
+    max-height: 300px;
+  }
 }
 
 @media (max-width: 600px) {
+  .all-rooms-section .rooms-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stay-times-inner p {
+    font-size: 1.35rem;
+  }
+
   .nav-inner {
     position: relative;
   }
@@ -1748,6 +1927,14 @@ main,
   .highlight-card {
     min-height: 135px;
     padding: 0.85rem 0.55rem;
+    border-width: 2px;
+    border-radius: 18px;
+    background:
+      linear-gradient(150deg, rgba(212, 175, 55, 0.24), rgba(46, 31, 15, 0.98) 42%, rgba(26, 18, 8, 0.98));
+    box-shadow:
+      0 8px 18px rgba(0, 0, 0, 0.32),
+      0 0 12px rgba(212, 175, 55, 0.12),
+      inset 0 1px 0 rgba(244, 208, 63, 0.45);
   }
 
   .highlight-icon,

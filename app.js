@@ -8,7 +8,7 @@
       const saved = JSON.parse(rawAdmin);
       if (saved.brand) Object.assign(data.brand, saved.brand);
       if (Array.isArray(saved.rooms) && saved.rooms.length === data.rooms.length) {
-        data.rooms = saved.rooms;
+        data.rooms = data.rooms.map((room, index) => ({ ...room, ...saved.rooms[index] }));
       }
     }
   } catch {
@@ -119,7 +119,9 @@
     if (!elements.roomsGrid) return;
     const visibleRooms = data.rooms.filter((room) => {
       const roomNumber = Number(room.number);
-      return roomNumber < 103 || roomNumber > 116;
+      const isPublishedRoom = roomNumber <= 105 || roomNumber > 116;
+      const featuredOnly = elements.roomsGrid.dataset.featuredOnly === "true";
+      return isPublishedRoom && (!featuredOnly || roomNumber === 101);
     });
     const filtered =
       filterCategory === "All"
@@ -129,19 +131,31 @@
     elements.roomsGrid.innerHTML = filtered
       .map((room) => {
         const isSold = room.status === "Sold";
+        const availableRoomCount = Number(room.availableRooms) || 0;
         const statusClass =
-          room.status === "Available"
-            ? "status-available"
-            : isSold
+          isSold
             ? "status-sold"
+            : availableRoomCount > 0 || room.status === "Available"
+            ? "status-available"
             : "";
+        const statusText = isSold
+          ? "Sold Out"
+          : availableRoomCount > 0
+          ? `${availableRoomCount} Room${availableRoomCount === 1 ? "" : "s"} Available`
+          : room.status;
         const bookingValue =
-          room.number === "101" || room.number === "102"
+          room.number === "101" ||
+          room.number === "102" ||
+          room.number === "103" ||
+          room.number === "104" ||
+          room.number === "105"
             ? room.name
             : `${room.name} (${room.capacity})`;
+        const detailHref = `room-details.html?room=${encodeURIComponent(room.number)}`;
 
         return `
         <article class="room-card ${isSold ? "room-card-sold" : ""}">
+          <a class="room-card-details-link" href="${escapeHtml(detailHref)}" aria-label="View details for ${escapeHtml(room.name)}"></a>
           ${room.image ? `<img class="room-card-image" src="${escapeHtml(room.image)}" alt="${escapeHtml(room.name)}" />` : ""}
           <div class="room-top">
             <span class="room-num">${escapeHtml(room.name)}</span>
@@ -153,9 +167,10 @@
           </ul>
           <div class="room-footer">
             <span>${escapeHtml(room.tariff)}</span>
-            <span class="room-status-pill ${statusClass}">${escapeHtml(room.status)}</span>
+            <span class="room-status-pill ${statusClass}">${escapeHtml(statusText)}</span>
           </div>
           <div class="room-actions">
+            <a class="room-btn room-btn-details" href="${escapeHtml(detailHref)}">View Details</a>
             <button type="button" class="room-btn room-btn-book" data-room="${escapeHtml(bookingValue)}" ${isSold ? "disabled" : ""}>
               ${isSold ? "Sold Out" : "Book Now"}
             </button>
@@ -172,7 +187,7 @@
       if (!bookBtn) return;
 
       const selectedRoom = bookBtn.dataset.room;
-      const roomSelect = document.getElementById("inq-room-type");
+      const roomSelect = document.querySelector(".inq-room-type");
       if (roomSelect) {
         let option = Array.from(roomSelect.options).find((opt) => opt.value === selectedRoom);
         if (!option) {
@@ -180,11 +195,14 @@
           roomSelect.add(option, 0);
         }
         roomSelect.value = selectedRoom;
+        roomSelect.querySelector('option[value=""]')?.remove();
       }
 
       const contactSection = document.getElementById("contact");
       if (contactSection) {
         contactSection.scrollIntoView({ behavior: "smooth" });
+      } else {
+        window.location.href = `index.html?room=${encodeURIComponent(selectedRoom)}#booking`;
       }
       const nameInput = document.getElementById("inq-name");
       if (nameInput) {
@@ -210,12 +228,12 @@
     const addRoomButton = document.getElementById("add-room");
 
     const roomOptions = `
-      <option value="Double Bed Room" data-price="1300">Double Bed Room (₹1,300)</option>
-      <option value="Double Bed Room (Adult 4 Members)" data-price="0">Double Bed Room — Adult 4 Members (Amount on Request)</option>
-      <option value="Standard Room" data-price="0">Standard Room (Amount on Request)</option>
-      <option value="Deluxe Room" data-price="0">Deluxe Room (Amount on Request)</option>
-      <option value="Family Suite" data-price="0">Family Suite (Amount on Request)</option>
-      <option value="Group Booking (Multiple Rooms)" data-price="0">Group Booking (Multiple Rooms) (Amount on Request)</option>`;
+      <option value="" disabled selected>Select Room Variant</option>
+      <option value="Deluxe Double Room" data-price="1300">Deluxe Double Room (₹1,300)</option>
+      <option value="Deluxe Triple Room" data-price="0">Deluxe Triple Room (Amount on Request)</option>
+      <option value="Super Deluxe Room" data-price="0">Super Deluxe Room (Amount on Request)</option>
+      <option value="Family Room" data-price="0">Family Room (Amount on Request)</option>
+      <option value="Super Family Room" data-price="0">Super Family Room (Amount on Request)</option>`;
     const acOptions = `
       <option value="A/C Room">A/C Room</option>
       <option value="Non A/C Room">Non A/C Room</option>`;
@@ -227,6 +245,7 @@
       let hasUnknownAmount = false;
 
       roomSelections.querySelectorAll(".inq-room-type").forEach((select) => {
+        if (!select.value) return;
         const price = Number(select.selectedOptions[0]?.dataset.price || 0);
         if (price > 0) roomTotal += price;
         else hasUnknownAmount = true;
@@ -262,7 +281,13 @@
         }
       });
 
-      roomSelections.addEventListener("change", updateBookingTotal);
+      roomSelections.addEventListener("change", (event) => {
+        const roomSelect = event.target.closest(".inq-room-type");
+        if (roomSelect && roomSelect.value) {
+          roomSelect.querySelector('option[value=""]')?.remove();
+        }
+        updateBookingTotal();
+      });
     }
 
     document.getElementById("inq-driver")?.addEventListener("change", updateBookingTotal);
@@ -287,6 +312,18 @@
           }
         }
       });
+    }
+
+    const requestedRoom = new URLSearchParams(window.location.search).get("room");
+    const requestedRoomSelect = roomSelections?.querySelector(".inq-room-type");
+    if (
+      requestedRoom &&
+      requestedRoomSelect &&
+      Array.from(requestedRoomSelect.options).some((option) => option.value === requestedRoom)
+    ) {
+      requestedRoomSelect.value = requestedRoom;
+      requestedRoomSelect.querySelector('option[value=""]')?.remove();
+      updateBookingTotal();
     }
 
     elements.inquiryForm.addEventListener("submit", (event) => {
@@ -314,7 +351,7 @@
         `Guest Name: ${name}`,
         `Phone: ${phone}`,
         `Drivers Room (₹200): ${needsDriver ? "Yes" : "No"}`,
-        `Extra Matters (₹200): ${needsExtraMatters ? "Yes" : "No"}`,
+        `Extra Single Bed (₹200): ${needsExtraMatters ? "Yes" : "No"}`,
         `${bookingTotalText}`,
         `Notes: ${notes}`
       ];
