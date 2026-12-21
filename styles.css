@@ -1430,6 +1430,10 @@ main,
 }
 
 .booking-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
   color: #ffffff;
   font-size: 1rem;
   font-weight: 700;
@@ -1437,6 +1441,13 @@ main,
   border: 1px solid var(--accent);
   border-radius: 10px;
   background: rgba(212, 175, 55, 0.08);
+}
+
+.booking-total-period {
+  flex: 0 0 auto;
+  color: var(--accent-light);
+  font-size: 0.85rem;
+  white-space: nowrap;
 }
 
 .room-actions {

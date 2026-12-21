@@ -247,10 +247,10 @@
     const acOptions = `
       <option value="A/C Room">A/C Room</option>
       <option value="Non A/C Room">Non A/C Room</option>`;
-    const bookingTotal = document.getElementById("booking-total");
+    const bookingTotalAmount = document.getElementById("booking-total-amount");
 
     function updateBookingTotal() {
-      if (!roomSelections || !bookingTotal) return;
+      if (!roomSelections || !bookingTotalAmount) return;
       let roomTotal = 0;
       let hasUnknownAmount = false;
 
@@ -265,9 +265,9 @@
       if (document.getElementById("inq-extra-matters")?.checked) roomTotal += 200;
 
       const formattedTotal = `₹${roomTotal.toLocaleString("en-IN")}`;
-      bookingTotal.textContent = hasUnknownAmount
-        ? `Total Amount: ${formattedTotal} + Amount on Request`
-        : `Total Amount: ${formattedTotal}`;
+      bookingTotalAmount.textContent = hasUnknownAmount
+        ? `${formattedTotal} + Amount on Request`
+        : formattedTotal;
     }
 
     if (roomSelections && addRoomButton) {
@@ -349,7 +349,9 @@
       const needsDriver = document.getElementById("inq-driver").checked;
       const needsExtraMatters = document.getElementById("inq-extra-matters")?.checked || false;
       const notes = document.getElementById("inq-notes").value.trim() || "None";
-      const bookingTotalText = document.getElementById("booking-total")?.textContent || "To be confirmed";
+      const bookingTotalText =
+        document.getElementById("booking-total")?.textContent?.replace(/\s+/g, " ").trim() ||
+        "To be confirmed";
 
       const lines = [
         `*${data.brand.name} — Room Booking Inquiry*`,

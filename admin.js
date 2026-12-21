@@ -82,7 +82,7 @@
         if (roomNumber >= 106 && roomNumber <= 116) return "";
         return `
         <tr data-index="${index}">
-          <td><strong>${escapeHtml(room.name)}</strong></td>
+          <td><input type="text" class="adm-room-name" value="${escapeHtml(room.name)}" maxlength="80" /></td>
           <td>
             <select class="adm-category">
               <option value="Standard Room" ${room.category === "Standard Room" ? "selected" : ""}>Standard Room</option>
@@ -146,10 +146,20 @@
 
   saveAllRoomsBtn.addEventListener("click", () => {
     const rows = roomsBody.querySelectorAll("tr");
+    const emptyNameInput = Array.from(rows)
+      .map((row) => row.querySelector(".adm-room-name"))
+      .find((input) => !input.value.trim());
+    if (emptyNameInput) {
+      roomsSaveStatus.textContent = "Room names cannot be empty.";
+      emptyNameInput.focus();
+      return;
+    }
+
     rows.forEach((row) => {
       const idx = Number(row.dataset.index);
       const room = workingData.rooms[idx];
       if (!room) return;
+      room.name = row.querySelector(".adm-room-name").value.trim();
       room.category = row.querySelector(".adm-category").value;
       room.capacity = row.querySelector(".adm-capacity").value.trim();
       room.bed = row.querySelector(".adm-bed").value.trim();
