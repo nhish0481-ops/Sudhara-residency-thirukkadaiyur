@@ -28,7 +28,7 @@
           <small>WhatsApp</small>
         </a>
         <nav class="nav-links" aria-label="Primary Navigation">
-          <a href="#top">Home</a>
+          <a href="#top" class="nav-active" aria-current="page">Home</a>
           <a href="#facilities">Facilities</a>
           <a href="rooms.html">Rooms</a>
           <a href="gallery.html">Gallery</a>
@@ -39,6 +39,16 @@
 
     <main id="top">
       <section class="hero">
+        <video
+          class="hero-background-video"
+          autoplay
+          muted
+          loop
+          playsinline
+          aria-hidden="true"
+        >
+          <source src="IMG_1215.mp4" type="video/mp4" />
+        </video>
         <div class="container hero-grid">
           <div class="hero-copy">
             <span class="eyebrow">
@@ -151,9 +161,9 @@
               <img src="temple-approach.jpg" alt="Pathway toward Abirami Temple" />
               <div class="gallery-caption">
                 <span>Surroundings</span>
-                <h2>Temple Approach</h2>
+                <h2>Residency Approach</h2>
               </div>
-              <a class="gallery-preview-link" href="gallery.html" aria-label="Explore the full gallery from the Temple Approach"></a>
+              <a class="gallery-preview-link" href="gallery.html" aria-label="Explore the full gallery from the Residency Approach"></a>
             </article>
           </div>
           <div class="gallery-section-action">
@@ -196,9 +206,8 @@
                 <div class="room-selection-row">
                   <select class="inq-room-type" aria-label="Room 1 selection" required>
                     <option value="" disabled selected>Select Room Variant</option>
-                    <option value="Deluxe Double Room" data-price="1300">Deluxe Double Room (₹1,300)</option>
+                    <option value="Deluxe Double Room" data-price="1300">Deluxe Double Room (₹1,300; 7 A/C, 2 Non A/C)</option>
                     <option value="Deluxe Triple Room" data-price="0">Deluxe Triple Room (Amount on Request)</option>
-                    <option value="Super Deluxe Room" data-price="0">Super Deluxe Room (Amount on Request)</option>
                     <option value="Family Room" data-price="0">Family Room (Amount on Request)</option>
                     <option value="Super Family Room" data-price="0">Super Family Room (Amount on Request)</option>
                   </select>

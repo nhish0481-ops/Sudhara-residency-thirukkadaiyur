@@ -53,7 +53,11 @@
     room.status === "Sold"
       ? "Sold Out"
       : availableRoomCount > 0
-      ? `${availableRoomCount} Room${availableRoomCount === 1 ? "" : "s"} Available`
+      ? `${availableRoomCount} Room${availableRoomCount === 1 ? "" : "s"} Available${
+          room.availableAcRooms !== undefined && room.availableNonAcRooms !== undefined
+            ? ` (${room.availableAcRooms} A/C, ${room.availableNonAcRooms} Non A/C)`
+            : ""
+        }`
       : room.status;
   elements.status.className = `room-status-pill ${
     room.status === "Sold"

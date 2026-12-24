@@ -60,7 +60,7 @@
     }
     if (elements.diningHallWhatsapp) {
       const message =
-        `Hello ${brandName}, I would like to enquire about booking the Dining Hall for up to 30 members. ` +
+        `Hello ${brandName}, I would like to enquire about booking the Dining Hall for up to 16 members. ` +
         "Please share availability and food-order details.";
       elements.diningHallWhatsapp.href = `https://wa.me/${data.brand.whatsapp}?text=${encodeURIComponent(message)}`;
     }
@@ -151,11 +151,14 @@
         const statusText = isSold
           ? "Sold Out"
           : availableRoomCount > 0
-          ? `${availableRoomCount} Room${availableRoomCount === 1 ? "" : "s"} Available`
+          ? `${availableRoomCount} Room${availableRoomCount === 1 ? "" : "s"} Available${
+              room.availableAcRooms !== undefined && room.availableNonAcRooms !== undefined
+                ? ` (${room.availableAcRooms} A/C, ${room.availableNonAcRooms} Non A/C)`
+                : ""
+            }`
           : room.status;
         const bookingValue =
           room.number === "101" ||
-          room.number === "102" ||
           room.number === "103" ||
           room.number === "104" ||
           room.number === "105"
@@ -239,9 +242,8 @@
 
     const roomOptions = `
       <option value="" disabled selected>Select Room Variant</option>
-      <option value="Deluxe Double Room" data-price="1300">Deluxe Double Room (₹1,300)</option>
+      <option value="Deluxe Double Room" data-price="1300">Deluxe Double Room (₹1,300; 7 A/C, 2 Non A/C)</option>
       <option value="Deluxe Triple Room" data-price="0">Deluxe Triple Room (Amount on Request)</option>
-      <option value="Super Deluxe Room" data-price="0">Super Deluxe Room (Amount on Request)</option>
       <option value="Family Room" data-price="0">Family Room (Amount on Request)</option>
       <option value="Super Family Room" data-price="0">Super Family Room (Amount on Request)</option>`;
     const acOptions = `

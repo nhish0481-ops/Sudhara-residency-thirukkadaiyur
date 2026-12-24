@@ -113,15 +113,18 @@ main,
 
 .brand-mark strong {
   display: block;
-  font-size: 1rem;
-  line-height: 1.2;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.28rem;
+  line-height: 1.05;
+  letter-spacing: 0.02em;
   color: #ffffff;
 }
 
 .brand-mark small {
   color: var(--muted);
-  font-size: 0.92rem;
+  font-size: 0.76rem;
   line-height: 1.25;
+  letter-spacing: 0.04em;
 }
 
 .header-whatsapp {
@@ -155,30 +158,67 @@ main,
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 1.5rem;
+  gap: 0.35rem;
+  padding: 0.35rem;
+  border: 1px solid rgba(212, 175, 55, 0.24);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.025);
 }
 
 .nav-links a {
   text-decoration: none;
   color: #ffffff;
-  font-weight: 500;
-  font-size: 0.92rem;
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.025em;
+  padding: 0.55rem 0.72rem;
+  border-radius: 999px;
+  transition: color 180ms ease, background 180ms ease, transform 180ms ease;
 }
 
-.nav-links a:hover {
-  color: var(--accent);
+.nav-links a:not(.nav-cta):hover,
+.nav-links a.nav-active {
+  color: var(--accent-light);
+  background: rgba(212, 175, 55, 0.1);
 }
 
 .nav-cta {
   background: linear-gradient(110deg, var(--accent-deep), var(--accent) 52%, var(--accent-light));
   color: var(--accent-ink) !important;
-  padding: 0.55rem 1.1rem;
+  padding: 0.55rem 1.05rem;
+  box-shadow: 0 6px 16px rgba(212, 175, 55, 0.22);
   border-radius: 999px;
 }
 
 /* Hero */
 .hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   padding: 4.5rem 0 4rem;
+  min-height: 620px;
+  background: var(--primary);
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, rgba(26, 18, 8, 0.92) 0%, rgba(26, 18, 8, 0.78) 48%, rgba(26, 18, 8, 0.38) 100%),
+    linear-gradient(0deg, rgba(26, 18, 8, 0.5), transparent 55%);
+}
+
+.hero-background-video {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  pointer-events: none;
 }
 
 @keyframes premium-background-drift {
@@ -196,6 +236,8 @@ main,
   grid-template-columns: 1fr;
   gap: 2.5rem;
   align-items: center;
+  position: relative;
+  z-index: 1;
 }
 
 .eyebrow {
@@ -765,8 +807,7 @@ main,
   aspect-ratio: 1;
 }
 
-#gallery .gallery-card img,
-#gallery .gallery-card .gallery-placeholder {
+#gallery .gallery-card img {
   height: 100%;
 }
 
@@ -800,8 +841,7 @@ main,
   grid-column: auto;
 }
 
-.gallery-card img,
-.gallery-placeholder {
+.gallery-card img {
   width: 100%;
   height: 250px;
   display: block;
@@ -914,37 +954,6 @@ main,
 
 .gallery-lightbox-next {
   right: 1rem;
-}
-
-.gallery-placeholder {
-  display: grid;
-  place-items: center;
-  color: rgba(255, 255, 255, 0.92);
-  font-family: "Cormorant Garamond", serif;
-  font-size: 3.5rem;
-  font-weight: 700;
-  background:
-    linear-gradient(rgba(26, 18, 8, 0.35), rgba(26, 18, 8, 0.72)),
-    url("luxury-chocolate-gold-wave-background.png") center / cover;
-}
-
-.deluxe-placeholder {
-  background:
-    linear-gradient(rgba(26, 18, 8, 0.28), rgba(26, 18, 8, 0.68)),
-    url("background-gold-navy.png") center / cover;
-}
-
-.family-placeholder,
-.parking-placeholder {
-  background:
-    linear-gradient(rgba(26, 18, 8, 0.28), rgba(26, 18, 8, 0.68)),
-    url("background-gold-navy-2.png") center / cover;
-}
-
-.temple-placeholder {
-  background:
-    linear-gradient(rgba(26, 18, 8, 0.32), rgba(26, 18, 8, 0.7)),
-    url("luxury-chocolate-gold-wave-background.png") center / cover;
 }
 
 .gallery-caption {
@@ -1855,7 +1864,15 @@ main,
   }
 
   .brand-mark small {
-    font-size: 0.78rem;
+    max-width: 210px;
+    display: block;
+    font-size: 0.68rem;
+    line-height: 1.25;
+  }
+
+  .brand-mark strong {
+    font-size: 1.02rem;
+    line-height: 1.1;
   }
 
   .eyebrow {
@@ -1918,6 +1935,10 @@ main,
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 0.25rem;
+    padding: 0.22rem;
+    border: 1px solid rgba(212, 175, 55, 0.22);
+    border-radius: 14px;
+    background: rgba(26, 18, 8, 0.72);
   }
 
   .nav-links a {
@@ -2029,5 +2050,9 @@ main,
 
   body::after {
     animation: none;
+  }
+
+  .hero-background-video {
+    display: none;
   }
 }

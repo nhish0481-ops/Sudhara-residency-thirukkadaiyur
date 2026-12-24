@@ -83,24 +83,11 @@ window.RESIDENCY_DATA = {
     let features = ["A/C & Non A/C", "TV Facility", "Attached Bathroom", "Heat Water", "Free Wi-Fi"];
 
     if (roomNumber === 101) {
-      availableRooms = 5;
+      availableRooms = 9;
       category = "Standard Room";
-      capacity = "2 Adult + 1 Child";
+      capacity = "2 Adults";
       bed = "King Size Bed";
       tariff = "₹1,300 / Night";
-      features = [
-        "A/C & Non A/C",
-        "Attached Bathroom",
-        "TV Facility",
-        "Heat Water",
-        "Free Wi-Fi"
-      ];
-    } else if (roomNumber === 102) {
-      availableRooms = 3;
-      category = "Family Suite";
-      capacity = "4 Adult + 1 Child";
-      bed = "Two King Size Beds";
-      tariff = "Tariff Coming Soon";
       features = [
         "A/C & Non A/C",
         "Attached Bathroom",
@@ -111,18 +98,32 @@ window.RESIDENCY_DATA = {
     } else if (roomNumber === 103) {
       availableRooms = 5;
       category = "Deluxe Room";
-      capacity = "3 Adult + 1 Child";
+      capacity = "3 Adults";
       bed = "1 King Size Bed + 1 Single Bed";
     } else if (roomNumber === 104) {
       availableRooms = 1;
       category = "Family Suite";
       capacity = "6 Adults";
       bed = "2 King Size Beds";
+      features = [
+        "A/C & Non A/C",
+        "TV Facility",
+        "2 Attached Bathrooms",
+        "Heat Water",
+        "Free Wi-Fi"
+      ];
     } else if (roomNumber === 105) {
       availableRooms = 1;
       category = "Family Suite";
       capacity = "10 Adults";
       bed = "3 Double Beds + 1 King Size Bed + 1 Single Bed";
+      features = [
+        "A/C & Non A/C",
+        "TV Facility",
+        "2 Attached Bathrooms",
+        "Heat Water",
+        "Free Wi-Fi"
+      ];
     } else if (index >= 6 && index < 12) {
       category = "Deluxe Room";
       capacity = "2–3 Guests";
@@ -140,8 +141,6 @@ window.RESIDENCY_DATA = {
       name:
         roomNumber === 101
           ? "Deluxe Double Room"
-          : roomNumber === 102
-          ? "Super Deluxe Room"
           : roomNumber === 103
           ? "Deluxe Triple Room"
           : roomNumber === 104
@@ -155,16 +154,23 @@ window.RESIDENCY_DATA = {
       bed,
       tariff,
       availableRooms,
+      ...(roomNumber === 101
+        ? { availableAcRooms: 7, availableNonAcRooms: 2 }
+        : {}),
       image:
         roomNumber === 101
           ? "single-bed-room.jpg"
-          : roomNumber === 102
-          ? "double-bed-room-four-members.jpg"
+          : roomNumber === 103
+          ? "deluxe-triple-room.jpg"
+          : roomNumber === 104
+          ? "family-room.jpg"
+          : roomNumber === 105
+          ? "super-family-room.jpg"
           : "",
       status: availableRooms > 0 ? "Available" : "Ready for Details",
       features
     };
-  }),
+  }).filter((room) => room.number !== "102"),
   upcomingUpdates: [
     {
       title: "Official Property Photos & Room Gallery",
